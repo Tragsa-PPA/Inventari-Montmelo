@@ -299,7 +299,7 @@
    {
      name: "EPIS",
      items: [
-       "Armilles reflectants Tragsa", "Botes de aigüa", "Botes de seguretat TALLA 36", "Botes de seguretat TALLA 37", "Botes de seguretat TALLA 38",
+       "Armilles reflectants Tragsa", "Botes de aigüa", "Botes de seguretat TALLA 37", "Botes de seguretat TALLA 38",
        "Botes de seguretat TALLA 39", "Botes de seguretat TALLA 40", "Botes de seguretat TALLA 41",
        "Botes de seguretat TALLA 42", "Botes de seguretat TALLA 43", "Botes de seguretat TALLA 44",
        "Botes de seguretat TALLA 45", "Botes de seguretat TALLA 46", "Botes de seguretat TALLA 47",
@@ -322,7 +322,7 @@
    {
      name: "Eines i Maquinària",
      items: [
-       "Cuter", "Extintors", "Motxilla extintora"
+       "Cuter", "Extintors"
      ]
    },
    {
@@ -359,8 +359,8 @@
    {
      name: "Gestió de residus",
      items: [
-       "Bosses d'escombraries 100L/120L", "Bosses d'escombraries 30L",
-       "Bosses d'escombraries 50L(65x70)", "Dipòsit sanitari de residus grocs"
+       "Bosses d'escombraries 120L", "Bosses d'escombraries 25L (52x58)",
+       "Bosses d'escombraries 50L(65x70)/30L", "Dipòsit sanitari de residus grocs"
      ]
    },
    {
@@ -374,12 +374,11 @@
      isCollapsible: true, 
      items: [
        "Liquid Anti-Fog Ulleres de Bollè Safety", "Ampolles PP spray 750 ml", "Comederos Moultrie",
-       "Tenalles", "Sargent", "Mai", "Batefocs", "Marrancha mescla 5L", "Martell", 
-       "Motoserra", "Oli de cadena ", "Oli de mescla", 
+       "Tenalles", "Sargent", "Mai", "Marrancha mescla 5L", "Martell", 
        "Casc Motoserra", "Cascs Tragsa",
        "Granota un sol ús TALLA S", "Granota un sol ús TALLA M", "Granota un sol ús TALLA L",
        "Granota un sol ús TALLA XL", "Granota un sol ús TALLA XXL", "Granota un sol ús TALLA XXXL",
-       "Pantalons antitall CL II", "Protectors auditius (HELMET MOUNTED)",
+       "Protectors auditius (HELMET MOUNTED)",
        "Agulles hipodèrmiques 14G 40mm (verdes) petites", "Agulles hipodèrmiques 18G 40mm (rosa) petites",
        "Agulles hipodèrmiques 20G 40 mm amb caputxó de seguretat", "Agulles hipodèrmiques 20G x 40 mm (groc) petites",
        "Llapisos HB"
@@ -782,23 +781,15 @@
  // Compartir resum per WhatsApp
  window.shareWhatsApp = function() {
    if (!lastSentPayload) return;
-   let text = `*Inventari PPA - Montmeló*
-`;
-   text += `📅 Data: ${lastSentPayload.data.replace('T', ' ')}
-`;
-   text += `👤 Treballador: ${lastSentPayload.treballador}
-
-`;
-   text += `*Material comptat (${lastSentPayload.productes.length}):*
-`;
+   let text = `*Inventari PPA - Montmeló*\n`;
+   text += `📅 Data: ${lastSentPayload.data.replace('T', ' ')}\n`;
+   text += `👤 Treballador: ${lastSentPayload.treballador}\n\n`;
+   text += `*Material comptat (${lastSentPayload.productes.length}):*\n`;
    lastSentPayload.productes.forEach(p => {
-     text += `- ${p.nom.trim()}: *${p.unitats}*
-`;
+     text += `- ${p.nom.trim()}: *${p.unitats}*\n`;
    });
    if (lastSentPayload.observacions) {
-     text += `
-📝 *Observacions:*
-${lastSentPayload.observacions}`;
+     text += `\n📝 *Observacions:*\n${lastSentPayload.observacions}`;
    }
    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
  };
